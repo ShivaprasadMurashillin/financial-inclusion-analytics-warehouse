@@ -1,0 +1,73 @@
+erDiagram
+    dim_date ||--o{ fact_repayment_month : reporting_date
+    dim_date ||--o{ fact_payment : payment_date
+    dim_state ||--o{ dim_branch : state_name
+    dim_state ||--o{ fact_repayment_month : state_name
+    dim_state ||--o{ fact_payment : state_name
+    dim_branch ||--o{ fact_repayment_month : branch_code
+    dim_branch ||--o{ fact_payment : branch_code
+    dim_loan_product ||--o{ fact_repayment_month : loan_product
+    dim_loan_product ||--o{ fact_payment : loan_product
+    dim_borrower_segment ||--o{ fact_repayment_month : borrower_segment
+    dim_borrower_segment ||--o{ fact_payment : borrower_segment
+    dim_loan ||--o{ fact_repayment_month : loan_id
+    dim_loan ||--o{ fact_payment : loan_id
+    dim_payment_channel ||--o{ fact_payment : payment_channel
+
+    dim_date {
+        date calendar_date PK
+        int year
+        int month
+        string year_month
+        boolean is_month_end
+    }
+    dim_state {
+        string state_name PK
+    }
+    dim_branch {
+        string branch_code PK
+        string branch_name
+        string state_name FK
+    }
+    dim_loan_product {
+        string loan_product PK
+    }
+    dim_borrower_segment {
+        string borrower_segment PK
+    }
+    dim_loan {
+        string loan_id PK
+        string borrower_id
+        date disbursement_date
+        date first_due_date
+        decimal principal_amount
+        int tenure_months
+    }
+    dim_payment_channel {
+        string payment_channel PK
+        boolean is_digital
+    }
+    fact_repayment_month {
+        string loan_id FK
+        date reporting_date FK
+        string state_name FK
+        string branch_code FK
+        string loan_product FK
+        string borrower_segment FK
+        decimal amount_due_month_inr
+        decimal amount_paid_month_inr
+        decimal principal_outstanding_inr
+        int dpd
+    }
+    fact_payment {
+        string transaction_id PK
+        string loan_id FK
+        date payment_date FK
+        string state_name FK
+        string branch_code FK
+        string loan_product FK
+        string borrower_segment FK
+        string payment_channel FK
+        decimal amount_inr
+        boolean is_digital
+    }

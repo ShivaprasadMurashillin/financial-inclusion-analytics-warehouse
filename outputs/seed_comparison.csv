@@ -1,0 +1,7 @@
+seed_id,seeded_rows,profiling_finding,profile_detected,handling
+D01,1,duplicate loan_id,True,retain canonical first record
+D02,1,duplicate transaction_id,True,retain one canonical record
+D03,1713,empty branch-month feed BR0101 2025-06,True,flag incomplete; no imputation
+D04,8829,non-INR unit values,True,divide paise by 100
+D05,1,orphan loan references,True,quarantine
+D06,10,stale reported DPD,True,use recomputed DPD in curated fact

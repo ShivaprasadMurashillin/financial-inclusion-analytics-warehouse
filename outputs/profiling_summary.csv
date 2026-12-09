@@ -1,0 +1,5 @@
+file,rows,columns,missing_cells
+loans,60001,18,0
+loan_installments,935814,7,0
+payments,882723,11,0
+loan_monthly,1350882,14,0

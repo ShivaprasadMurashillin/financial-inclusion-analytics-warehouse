@@ -1,0 +1,9 @@
+issue,count
+duplicate loan_id,1
+duplicate transaction_id,1
+non-INR unit values,8829
+orphan loan references,1
+empty branch-month feed BR0101 2025-06,1
+negative amounts,0
+negative reported DPD,0
+stale reported DPD,10

@@ -1,0 +1,80 @@
+{
+  "issues": [
+    {
+      "id": "D01",
+      "type": "duplicate loan rows",
+      "source": "loans.csv",
+      "rows": 1,
+      "keys": [
+        "LN000001"
+      ],
+      "detection": "duplicate loan_id",
+      "treatment": "retain canonical first record"
+    },
+    {
+      "id": "D02",
+      "type": "duplicate payment transaction",
+      "source": "payments.csv",
+      "rows": 1,
+      "keys": [
+        "TX000000001"
+      ],
+      "detection": "duplicate transaction_id",
+      "treatment": "retain one canonical record"
+    },
+    {
+      "id": "D03",
+      "type": "missing branch-month",
+      "source": "payments.csv",
+      "rows": 1713,
+      "keys": [
+        "BR0101",
+        "2025-06"
+      ],
+      "detection": "expected branch-month vs observed feed",
+      "treatment": "flag incomplete; no imputation"
+    },
+    {
+      "id": "D04",
+      "type": "mixed amount units",
+      "source": "payments.csv",
+      "rows": 8829,
+      "keys": [
+        "amount_unit=PAISE"
+      ],
+      "detection": "amount unit profiling",
+      "treatment": "divide paise by 100"
+    },
+    {
+      "id": "D05",
+      "type": "orphan payment",
+      "source": "payments.csv",
+      "rows": 1,
+      "keys": [
+        "TXORPHAN0001"
+      ],
+      "detection": "loan anti-join",
+      "treatment": "quarantine"
+    },
+    {
+      "id": "D06",
+      "type": "stale reported DPD",
+      "source": "loan_monthly.csv",
+      "rows": 10,
+      "keys": [
+        "LN000001",
+        "LN000002",
+        "LN000003",
+        "LN000005",
+        "LN000008",
+        "LN000009",
+        "LN000010",
+        "LN000011",
+        "LN000015",
+        "LN000016"
+      ],
+      "detection": "compare reported DPD to schedule/payment-derived DPD",
+      "treatment": "use recomputed DPD in curated fact"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+__pycache__/
+.pytest_cache/
+.venv/
+data/raw/*.csv
+data/truth/
+outputs/*.sqlite
+outputs/*.duckdb
+outputs/eda/
+*.zip
+*_Task10/
+screenshots/extra_captures/
+IMPLEMENTATION_PLAN.md

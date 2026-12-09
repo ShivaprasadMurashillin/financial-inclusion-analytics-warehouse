@@ -1,0 +1,12 @@
+project:
+  name: Financial Inclusion Analytics Warehouse
+  task: 10
+  currency: INR
+data:
+  n_loans: 60000
+  random_seed: 42
+  start_date: 2024-01-01
+  end_date: 2026-10-31
+database:
+  engine: sqlite
+  path: outputs/warehouse_full.sqlite
